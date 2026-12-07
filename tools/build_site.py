@@ -23,7 +23,7 @@ OUTPUT = ROOT / "docs"
 TOKEN = re.compile(r"\{\{([a-z_:-]+)\}\}")
 NAVIGATION = (("home", "Home"), ("classic", "SanguoSeason"), ("new-sanguo", "Sanguo3D"),
               ("creators", "Creators"), ("ming", "Ming"))
-PROJECT_ORDER = tuple(key for key, _ in NAVIGATION[1:]) + ("zhsan",)
+PROJECT_ORDER = tuple(key for key, _ in NAVIGATION[1:])
 PROJECT_SECTIONS = ("overview", "reading", "workshop", "downloads_note")
 PAGE_PATH = re.compile(r"(?:[a-z0-9-]+/)*[a-z0-9-]+\.html")
 
@@ -118,26 +118,24 @@ def home_components(config: dict, by_key: dict, assets: dict, root: str) -> dict
         name, summary, status, caption = (escape(project[field]) for field in ("name", "summary", "status", "caption"))
         url = root + page["path"]
         picture = image_tag(project, root, assets)
-        if key != "zhsan":
-            # 四个自有项目进入轮播，友情项目只进入下方列表。
-            slide_id = f"slide-{key}"
-            slides.append(f'<article class="carousel-slide" id="{slide_id}" data-slide data-project="{theme}" '
-                          f'role="group" aria-roledescription="slide" aria-label="{index + 1} of 4: {name}">'
-                          '<div class="wrap feature-inner"><div class="feature-copy">'
-                          f'<p class="eyebrow">{status}</p><h2>{name}</h2>'
-                          f'<p class="feature-tagline">{escape(project["tagline"])}</p><p class="lede">{summary}</p>'
-                          f'<div class="actions"><a class="button primary" href="{url}">Explore {name} →</a>'
-                          f'{download_action(config, key, url + "#downloads")}</div></div>'
-                          f'<figure class="feature-art">{image_tag(project, root, assets, index == 0)}'
-                          f'<figcaption>{caption}</figcaption></figure></div></article>')
-            buttons.append(f'<button type="button" data-carousel-to="{index}" aria-controls="{slide_id}" '
-                           f'aria-label="Show {name}" aria-pressed="{"true" if index == 0 else "false"}">{name}</button>')
-        identifier = "zhsan" if key == "zhsan" else page["path"].split("/")[0]
+        slide_id = f"slide-{key}"
+        slides.append(f'<article class="carousel-slide" id="{slide_id}" data-slide data-project="{theme}" '
+                      f'role="group" aria-roledescription="slide" aria-label="{index + 1} of {len(PROJECT_ORDER)}: {name}">'
+                      '<div class="wrap feature-inner"><div class="feature-copy">'
+                      f'<p class="eyebrow">{status}</p><h2>{name}</h2>'
+                      f'<p class="feature-tagline">{escape(project["tagline"])}</p><p class="lede">{summary}</p>'
+                      f'<div class="actions"><a class="button primary" href="{url}">Explore {name} →</a>'
+                      f'{download_action(config, key, url + "#downloads")}</div></div>'
+                      f'<figure class="feature-art">{image_tag(project, root, assets, index == 0)}'
+                      f'<figcaption>{caption}</figcaption></figure></div></article>')
+        buttons.append(f'<button type="button" data-carousel-to="{index}" aria-controls="{slide_id}" '
+                       f'aria-label="Show {name}" aria-pressed="{"true" if index == 0 else "false"}">{name}</button>')
+        identifier = page["path"].split("/")[0]
         rows.append(f'<article class="project-band" data-project="{theme}" id="{identifier}">'
                     f'<figure>{picture}<figcaption>{caption}</figcaption></figure><div>'
                     f'<p class="eyebrow">{index + 1:02d} · {status}</p><h3><a href="{url}">{name}</a></h3>'
                     f'<p class="project-tagline">{escape(project["tagline"])}</p><p class="muted">{summary}</p>'
-                    f'<a class="text-link" href="{url}">{"About the companion branch" if key == "zhsan" else "Explore the project"}</a>'
+                    f'<a class="text-link" href="{url}">Explore the project</a>'
                     f'<div class="project-shortcuts"><a href="{url}#reading">Reading room</a>'
                     f'<a href="{url}#workshop">Workshop</a><a href="{url}#downloads">Downloads</a></div></div></article>')
     return {"slides": "\n".join(slides), "slide_buttons": "\n".join(buttons), "project_rows": "\n".join(rows)}
@@ -177,7 +175,7 @@ def build_documents(config: dict) -> dict[str, str]:
     assets = {asset["file"]: asset for asset in json.loads((OUTPUT / "assets/img/sources.json").read_text(encoding="utf-8"))}
     downloads = {key: download_rows(items) for key, items in config["downloads"].items()}
     if set(config["projects"]) != set(PROJECT_ORDER) or set(downloads) != set(PROJECT_ORDER):
-        raise ValueError("项目配置与下载配置必须覆盖四个自有项目及 ZHSan")
+        raise ValueError("项目配置与下载配置必须覆盖四个自有项目")
     page_paths = {page["path"] for page in pages}
     if len(page_paths) != len(pages):
         raise ValueError("页面输出路径不可重复")

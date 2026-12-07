@@ -55,7 +55,6 @@ Export-Art 'SanguoWebsite/LinyuanleWebSite2/Images2/StratagemView.jpg' 'classic-
 Export-Art 'SanguoWebsite/LinyuanleWebSite2/Images2/InnovatePlay.jpg' 'classic-city.jpg' 500 90
 Export-Art 'Sanguo/SanguoSeason/Resources/Raw/Assets/favicon.png' 'sanguoseason.png' 128 -Circle
 Export-Art 'Sanguo/SanguoSeason/Resources/Raw/Content/Textures/MainMenu/SeasonMain.png' 'site-mark.png' 128 -Circle
-Export-Art 'Sanguo/ZHSan/Resources/Raw/Assets/favicon.png' 'zhsan.png' 128
 
 # 共享预览图使用现有山水，不引入外部字体或图片服务。
 Export-Art 'Pics/Start01.jpg' 'social.jpg' 1200 83

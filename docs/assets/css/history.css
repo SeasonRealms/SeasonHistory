@@ -60,7 +60,6 @@
   --ink: #493b34; --muted: #68594f; --green: #814b3c; --gold: #80512f;
   --button: #814b3c; --rule: #cdb9a7; --project-art: url("../img/ming-study.svg");
 }
-[data-project="zhsan"] { --project-art: none; }
 [data-theme="dark"] [data-project="classic"] {
   --paper: #241f18; --sheet: #30281f; --paper-soft: #362d23;
   --ink: #e8e1d1; --muted: #beb19c; --green: #d6bd90; --gold: #d9ae72;
@@ -168,7 +167,6 @@ strong { font-weight: 600; }
 .project-band h3 a { color: var(--ink); text-decoration: none; }
 .project-shortcuts { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; font-size: .8rem; }
 .project-shortcuts a { padding-block: 5px; }
-[data-project="zhsan"] .project-band img, .project-band[data-project="zhsan"] img, [data-project="zhsan"] .project-visual img { width: 100px; border: 0; padding: 0; background: none; margin-inline: auto; }
 .project-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; padding-block: 42px; position: relative; isolation: isolate; }
 .project-heading::before { background-size: auto 100%; }
 .project-heading h1 { font-size: clamp(2.5rem, 4.5vw, 3.8rem); overflow-wrap: anywhere; }
@@ -351,7 +349,6 @@ strong { font-weight: 600; }
   .feature-art figcaption { font-size: .7rem; }
   .project-band { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 24px; }
   .project-band figure { max-width: 420px; }
-  .project-band[data-project="zhsan"] figure { justify-self: start; }
   .project-band h3 { font-size: 1.8rem; }
   .carousel-selectors { gap: 6px; }
   .carousel-selectors button { padding-inline: 9px; font-size: .75rem; }

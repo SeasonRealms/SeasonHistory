@@ -186,7 +186,7 @@ class SiteChecks(unittest.TestCase):
         self.assertNotIn("@import", self.css)
         manifest = json.loads((OUTPUT / "assets/img/sources.json").read_text(encoding="utf-8"))
         images = {image["file"]: image for image in manifest}
-        self.assertEqual(len(images), 18)
+        self.assertEqual(len(images), 17)
         for image in manifest:
             path = OUTPUT / "assets/img" / image["file"]
             self.assertEqual(path.stat().st_size, image["bytes"])
@@ -316,7 +316,7 @@ class SiteChecks(unittest.TestCase):
                     self.assertEqual(text.count(line), 1)
                 self.assertEqual([a.get("href") for a in Page(footer).select("a")],
                                  ["../" * (len(PurePosixPath(name).parts) - 1) + target for target in
-                                  ("about/index.html", "about/index.html#credits", "about/index.html#privacy", "index.html#zhsan")])
+                                  ("about/index.html", "about/index.html#credits", "about/index.html#privacy")])
         for selector, declarations in {
             ".footer": ("padding-block: 20px 16px;", "font-size: .8rem;"),
             ".footer-main": ("display: flex;", "align-items: center;", "padding-bottom: 16px;"),
@@ -359,7 +359,7 @@ class SiteChecks(unittest.TestCase):
             match = re.search(r"(?:^|\n)" + re.escape(selector) + r"\s*\{([^}]+)", self.css)
             return dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-f]{6})", match.group(1))) if match else {}
         for theme in ("day", "night"):
-            for project in ("home", "classic", "sanguo3d", "creators", "ming", "zhsan"):
+            for project in ("home", "classic", "sanguo3d", "creators", "ming"):
                 colors = palette(":root")
                 if theme == "night":
                     colors.update(palette('[data-theme="dark"]'))
@@ -425,7 +425,7 @@ class SiteChecks(unittest.TestCase):
         for name, page in self.pages.items():
             if name not in ("index.html", "sanguoseason/index.html"):
                 self.assertFalse([a for a in page.select("a") if "data-download-platform" in a])
-        for key in ("new-sanguo", "creators", "ming", "zhsan"):
+        for key in ("new-sanguo", "creators", "ming"):
             path = next(p["path"] for p in self.config["pages"] if p["key"] == key)
             actions = re.search(r'<div class="actions">(.*?)</div>', self.expected[path], re.S).group(1)
             self.assertIn('<a class="text-link" href="#downloads">Availability</a>', actions)
@@ -451,7 +451,7 @@ class SiteChecks(unittest.TestCase):
         slides = [a for a in home.select("article") if "data-slide" in a]
         self.assertEqual([a["data-project"] for a in slides], ["classic", "sanguo3d", "creators", "ming"])
         bands = [a for a in home.select("article") if a.get("class") == "project-band"]
-        self.assertEqual([a["id"] for a in bands], ["sanguoseason", "sanguo3d", "creators", "ming", "zhsan"])
+        self.assertEqual([a["id"] for a in bands], ["sanguoseason", "sanguo3d", "creators", "ming"])
         selectors = [b for b in home.select("button") if "data-carousel-to" in b]
         self.assertEqual([b["data-carousel-to"] for b in selectors], ["0", "1", "2", "3"])
         self.assertEqual([b["aria-controls"] for b in selectors], [a["id"] for a in slides])
@@ -479,7 +479,6 @@ class SiteChecks(unittest.TestCase):
         for path, project in (("sanguo3d/reading/three-kingdoms/index.html", "sanguo3d"),
                               ("sanguoseason/reading/a-painted-world/index.html", "classic")):
             self.assertEqual(self.pages[path].select("body")[0]["data-project"], project)
-        self.assertTrue({"relationship", "platforms", "availability", "contributing"} <= self.pages["games/zhsan/index.html"].ids)
         for removed in ("games", "downloads", "journal"):
             self.assertFalse((SOURCE / "pages" / (removed + ".html")).exists())
 
